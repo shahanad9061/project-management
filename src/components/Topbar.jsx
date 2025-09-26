@@ -1,20 +1,39 @@
+// src/components/TopBar.jsx
 import { useState } from "react";
 import { BellIcon, UserCircleIcon } from "@heroicons/react/24/outline";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
-export default function TopBar({ onLogout }) {
-  // Example notifications
+export default function TopBar() {
   const [notifications, setNotifications] = useState([
     { id: 1, message: "New meeting scheduled", read: false },
     { id: 2, message: "Project deadline approaching", read: false },
   ]);
-
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  // Count of unread notifications
-  const unreadCount = notifications.filter(n => !n.read).length;
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   const markAllRead = () => {
-    setNotifications(notifications.map(n => ({ ...n, read: true })));
+    setNotifications(notifications.map((n) => ({ ...n, read: true })));
+  };
+
+  // Navigate with loading
+  const goToProfile = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      navigate("/profile");
+    }, 1000); // simulate loading
+  };
+
+  const handleLogout = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      navigate("/");
+    }, 1000); // simulate loading
   };
 
   return (
@@ -50,12 +69,18 @@ export default function TopBar({ onLogout }) {
               </div>
               <ul>
                 {notifications.length === 0 && (
-                  <li className="px-4 py-2 text-gray-500 text-sm">No notifications</li>
+                  <li className="px-4 py-2 text-gray-500 text-sm">
+                    No notifications
+                  </li>
                 )}
                 {notifications.map((n) => (
                   <li
                     key={n.id}
-                    className={`px-4 py-2 text-sm ${n.read ? "text-gray-400" : "text-gray-700 font-medium"} hover:bg-gray-100 cursor-pointer`}
+                    className={`px-4 py-2 text-sm ${
+                      n.read
+                        ? "text-gray-400"
+                        : "text-gray-700 font-medium"
+                    } hover:bg-gray-100 cursor-pointer`}
                   >
                     {n.message}
                   </li>
@@ -66,16 +91,37 @@ export default function TopBar({ onLogout }) {
         </div>
 
         {/* Profile */}
-        <button className="p-2 rounded hover:bg-gray-100">
+        <button
+          onClick={goToProfile}
+          className="p-2 rounded hover:bg-gray-100 relative"
+        >
           <UserCircleIcon className="h-8 w-8 text-gray-600" />
+          {loading && (
+            <motion.div
+              className="absolute inset-0 bg-black/30 flex items-center justify-center rounded-full"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            </motion.div>
+          )}
         </button>
 
         {/* Logout */}
         <button
-          onClick={onLogout}
-          className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+          onClick={handleLogout}
+          className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 relative"
         >
           Logout
+          {loading && (
+            <motion.div
+              className="absolute inset-0 flex items-center justify-center rounded"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            </motion.div>
+          )}
         </button>
       </div>
     </div>

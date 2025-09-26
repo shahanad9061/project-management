@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BarChart2, FolderKanban, Users, MessageSquare, Lightbulb } from "lucide-react";
+import { BarChart2, FolderKanban, Users, MessageSquare, Lightbulb, User } from "lucide-react";
 
 export default function Sidebar() {
   return (
@@ -21,6 +21,9 @@ export default function Sidebar() {
         </Link>
         <Link to="/ideas" className="flex items-center gap-3 p-2 rounded-lg hover:bg-blue-100 text-gray-700">
           <Lightbulb className="w-5 h-5" /> Idea Generation
+        </Link>
+        <Link to="/employees" className="flex items-center gap-3 p-2 rounded-lg hover:bg-blue-100 text-gray-700">
+          <User className="w-5 h-5" /> Employees
         </Link>
       </nav>
     </div>

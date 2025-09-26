@@ -1,6 +1,7 @@
 // src/pages/Login.jsx
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -8,6 +9,8 @@ export default function Login() {
     password: "",
     role: "Admin",
   });
+  const [loading, setLoading] = useState(false); // Loading state
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -16,12 +19,18 @@ export default function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Login Data:", formData);
-    // TODO: connect to backend
+
+    setLoading(true); // Start loading
+
+    // Simulate API call delay
+    setTimeout(() => {
+      console.log("Login Data:", formData);
+      setLoading(false); // Stop loading
+      navigate("/analytics"); // Navigate to dashboard
+    }, 2000); // 2 seconds delay
   };
 
   return (
-    <>
     <div className="relative w-screen min-h-screen flex items-center justify-center overflow-hidden bg-black">
       {/* 🔹 Animated Background Blobs */}
       <motion.div
@@ -44,7 +53,6 @@ export default function Login() {
         transition={{ duration: 0.8 }}
         className="relative z-10 w-full max-w-md bg-gray-900/90 text-white rounded-2xl shadow-2xl p-8 backdrop-blur-lg"
       >
-        {/* Title */}
         <motion.h2
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -54,9 +62,7 @@ export default function Login() {
           Project Management Login
         </motion.h2>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Email */}
           <div>
             <label className="block text-sm font-medium mb-2 text-gray-300">
               Email
@@ -72,7 +78,6 @@ export default function Login() {
             />
           </div>
 
-          {/* Password */}
           <div>
             <label className="block text-sm font-medium mb-2 text-gray-300">
               Password
@@ -88,7 +93,6 @@ export default function Login() {
             />
           </div>
 
-          {/* Role Dropdown */}
           <div>
             <label className="block text-sm font-medium mb-2 text-gray-300">
               Role
@@ -106,18 +110,22 @@ export default function Login() {
             </select>
           </div>
 
-          {/* Login Button */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             type="submit"
-            className="w-full bg-white text-black font-semibold py-2 rounded-lg shadow-lg transition hover:bg-gray-200"
+            className="w-full bg-white text-black font-semibold py-2 rounded-lg shadow-lg transition hover:bg-gray-200 flex justify-center items-center"
           >
-            Login
+            {loading ? (
+              <motion.div
+                className="w-6 h-6 border-4 border-t-black border-white rounded-full animate-spin"
+              ></motion.div>
+            ) : (
+              "Login"
+            )}
           </motion.button>
         </form>
       </motion.div>
     </div>
-    </>
   );
 }
