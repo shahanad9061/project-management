@@ -5,8 +5,8 @@ import TopBar from "../components/TopBar";
 
 export default function Profile() {
   const [user, setUser] = useState({
-    name: "John Doe",
-    email: "johndoe@example.com",
+    name: "shahanad",
+    email: "shahanadmuhammad361@gmail.com",
     password: "password123",
     role: "SuperAdmin",
   });

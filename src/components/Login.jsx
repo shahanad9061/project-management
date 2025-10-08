@@ -7,13 +7,13 @@ export default function Login() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-    role: "Admin",
+    role: "SuperAdmin",
   });
   const [loading, setLoading] = useState(false); // Loading state
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
